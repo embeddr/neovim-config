@@ -17,11 +17,11 @@ local navic_ok, navic = pcall(require, 'nvim-navic')
 
 -- Global diagnostic mappings
 vim.keymap.set('n', '[d', function()
-  vim.diagnostic.goto_prev({ float = false })
+  vim.diagnostic.jump({ count = -1, float = false })
 end, { noremap = true, silent = true })
 
 vim.keymap.set('n', ']d', function()
-  vim.diagnostic.goto_next({ float = false })
+  vim.diagnostic.jump({ count = 1, float = false })
 end, { noremap = true, silent = true })
 
 -- Resolve real paths where possible
@@ -60,6 +60,10 @@ local on_attach = function(client, bufnr)
     vim.lsp.buf.definition({ on_list = realpath_locations })
   end, vim.tbl_extend('force', opts, { desc = "Go to definition (resolve symlinks)" }))
 
+  vim.keymap.set("n", "gtd", function()
+  vim.lsp.buf.type_definition({ on_list = realpath_locations })
+end, vim.tbl_extend("force", opts, { desc = "Go to type definition (resolve symlinks)" }))
+
   vim.keymap.set("n", "gD", function()
     vim.lsp.buf.declaration({ on_list = realpath_locations })
   end, vim.tbl_extend('force', opts, { desc = "Go to declaration (resolve symlinks)" }))
@@ -81,7 +85,7 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
 local servers = {
   clangd = {
-    cmd = { '/usr/bin/clangd-19' },
+    cmd = { 'clangd' },
     filetypes = { 'c', 'cpp' }, -- exclude proto, which clangd enables by default
   },
   rust_analyzer = {},

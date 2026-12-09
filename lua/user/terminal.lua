@@ -38,8 +38,10 @@ floaterm.setup {
     end,
   },
   terminals = {
-    { name = "Git" },
-    { name = "Exec" },
+    { name = "Git", cmd = "git status"},
+    { name = "Codex", cmd = "codex --no-daemon"},
+    -- unset TMUX var to prevent problematic claude interaction
+    { name = "Claude", cmd = "env -u TMUX claude" },
     { name = "Misc" },
   },
 }

@@ -38,6 +38,7 @@ vim.pack.add({
 
   -- Autocompletion
   { src = gh("hrsh7th/nvim-cmp") },
+  { src = gh("hrsh7th/cmp-buffer") },
   { src = gh("hrsh7th/cmp-nvim-lsp") },
   { src = gh("hrsh7th/cmp-path") },
 

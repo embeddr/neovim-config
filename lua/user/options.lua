@@ -30,7 +30,11 @@ o.hidden = true                        -- Allow buffers to remain open in the ba
 o.mouse = 'a'                          -- Enable mouse in all modes
 
 -- Note: install xclip (or similar) for local clipboard support
-vim.g.clipboard = "osc52"
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
+    vim.g.clipboard = "osc52"
+elseif vim.fn.has("macunix") == 1 then
+    vim.g.clipboard = "pbcopy"
+end
 o.clipboard:append('unnamedplus')
 
 -- Offsets
