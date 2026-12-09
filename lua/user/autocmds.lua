@@ -18,16 +18,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Allow yanking over OSC52
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    -- Use the unnamed register instead of +
-    if vim.v.event.operator == "y" and vim.v.event.regname == "" then
-      require("osc52").copy_register('"')  -- this copies whatever was yanked normally
-    end
-  end,
-})
-
 -- Disable relative line numbers when in insert mode
 vim.api.nvim_create_augroup('relativenumber_toggle', { clear = true })
 vim.api.nvim_create_autocmd(
@@ -78,23 +68,4 @@ vim.api.nvim_create_autocmd(
   -- Can't just toggle on InsertEnter and InsertLeave
   { 'WinLeave', 'InsertLeave' },
   { command = 'set nocul' }
-)
-
--- Treat CMakeLists files with any extension as cmake files
--- This is to get expected syntax highlighting with nix nonsense...
-vim.api.nvim_create_autocmd(
-  { 'BufRead', 'BufNewFile' }, {
-    pattern = 'CMakeLists*',
-    command = 'set filetype=cmake'
-  }
-)
-vim.api.nvim_create_autocmd(
-  { 'User' }, {
-    pattern = 'TelescopePreviewerLoaded',
-    callback = function(args)
-      if args.data.bufname:match("CMakeLists*") then
-        vim.cmd('set filetype=cmake')
-      end
-    end,
-  }
 )

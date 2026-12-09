@@ -10,7 +10,8 @@ require('mason').setup({
 })
 
 require('mason-lspconfig').setup({
-  automatic_installation = true,
+  ensure_installed = { 'clangd', 'rust_analyzer', 'pyright', 'lua_ls' },
+  automatic_enable = false,
 })
 
 local navic_ok, navic = pcall(require, 'nvim-navic')

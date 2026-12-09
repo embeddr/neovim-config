@@ -25,6 +25,7 @@ o.smartcase = true                     -- Ignore the case ONLY if all lower-case
 o.autoread = true                      -- Automatically read files on external change?
 o.swapfile = false                     -- Make a swap file when editing?
 o.hidden = true                        -- Allow buffers to remain open in the background?
+o.undofile = true                      -- Allow undoing changes from previous sessions?
 
 -- Mouse
 o.mouse = 'a'                          -- Enable mouse in all modes

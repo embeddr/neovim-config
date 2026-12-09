@@ -45,10 +45,6 @@ vim.pack.add({
   -- Improved syntax highlighting and awareness
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 
-  -- OSC52 for remote yank
-  -- Neovim 0.10+ has native OSC52 support, so explore removing this sometime
-  { src = gh("ojroques/nvim-osc52") },
-
   -- Fast search
   { src = gh("jremmen/vim-ripgrep") },
 
