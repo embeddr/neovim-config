@@ -39,8 +39,8 @@ floaterm.setup {
   },
   terminals = {
     { name = "Git", cmd = "git status"},
-    { name = "Codex", cmd = "codex --no-daemon"},
-    -- unset TMUX var to prevent problematic claude interaction
+    -- unset TMUX var to prevent problematic codex/claude behavior in nvim
+    { name = "Codex", cmd = "env -u TMUX -u TMUX_PANE codex --no-daemon"},
     { name = "Claude", cmd = "env -u TMUX claude" },
     { name = "Misc" },
   },

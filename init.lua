@@ -86,9 +86,6 @@ vim.pack.add({
   { src = gh("tpope/vim-rhubarb") },
   { src = gh("shumphrey/fugitive-gitlab.vim") },
 
-  -- Helpers for abbreviation, substitution, and coercion
-  { src = gh("tpope/vim-abolish") },
-
   -- Show and manage git changes in the sign column
   { src = gh("lewis6991/gitsigns.nvim") },
 
@@ -179,7 +176,6 @@ end, { desc = "Select previous completion item", expr = true })
 -- Source other config files  --------------------------------------------------
 
 -- Startify config
--- TODO: Try `goolord/alpha-nvim` or similar
 local startify_path = vim.fn.stdpath("config") .. "/startify.vim"
 if vim.fn.filereadable(startify_path) == 1 then
   vim.cmd.source(vim.fn.fnameescape(startify_path))

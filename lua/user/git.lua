@@ -9,7 +9,7 @@ gitsigns.setup({
     -- Next hunk
     map("n", "]h", function()
       if vim.wo.diff then
-        vim.cmd.normal({ "]h", bang = true })
+        vim.cmd.normal({ "]c", bang = true })
       else
         gitsigns.nav_hunk("next", { target = "all" })
       end
@@ -18,7 +18,7 @@ gitsigns.setup({
     -- Previous hunk
     map("n", "[h", function()
       if vim.wo.diff then
-        vim.cmd.normal({ "[h", bang = true })
+        vim.cmd.normal({ "[c", bang = true })
       else
         gitsigns.nav_hunk("prev", { target = "all"})
       end
@@ -40,8 +40,6 @@ gitsigns.setup({
     map("n", "<leader>gd", gitsigns.preview_hunk, "Preview git hunk")
 
     -- Stage all hunks in current buffer
-    vim.keymap.set("n", "<leader>ga", function()
-      require("gitsigns").stage_buffer()
-    end, { desc = "Git: stage current file" })
+    map("n", "<leader>ga", gitsigns.stage_buffer, "Git: stage current file")
   end,
 })

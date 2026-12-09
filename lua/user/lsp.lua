@@ -1,10 +1,3 @@
--- Make sure lspconfig is successfully setup before proceeding
-local ok, _ = pcall(require, 'lspconfig')
-if not ok then
-  vim.notify('failed to load nvim-lspconfig', vim.log.levels.ERROR)
-  return
-end
-
 require('mason').setup({
   log_level = vim.log.levels.ERROR,
 })
